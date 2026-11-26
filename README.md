@@ -1,10 +1,9 @@
 # 实践课1：Pi Agent 安装与基础使用
 
-> 姓名拼音：**luoweicheng** ｜ GitHub 登录名：**xiangsi-max** ｜ 完成日期：2026-11-16
+> 姓名拼音：**luoweicheng** ｜ GitHub 登录名：**xiangsi-max** ｜ 完成日期：2026-11-16（2026-11-25 更新人工实机截图）
 > 作业文档：https://github.com/hunnuOpenSourceSoftware2026/assignments/blob/main/practice/01-Pi-Agent-start.md
 
-本仓库记录本次实践课的全部操作过程与可核验证据。所有任务均在本机真实执行，日志原文见
-[`docs/logs/`](docs/logs/)，未使用任何伪造或拼接的截图。
+本仓库记录本次实践课的全部操作过程与可核验证据。所有任务均在本机真实执行，[`docs/screenshots/`](docs/screenshots/) 中全部 13 张截图均为 Windows 终端与资源管理器中的**人工实机截图**；早期命令行实测日志另存于 [`docs/logs/`](docs/logs/) 供交叉核对。
 
 ## 环境
 
@@ -15,40 +14,29 @@
 | npm | 11.20.0 |
 | Pi | **1.5.2** |
 | 安装路径 | `C:\Users\20349\.pi\agent\bin\pi.cmd` |
-| 模型提供商 | DeepSeek（`deepseek-flash` / `deepseek-v4-pro`） |
+| 模型提供商 | `qwen-token-plan-cn`（阿里云百炼兼容端点，使用 `qwen3.8-max`、`deepseek-v4.1-flash-1017`；早期日志亦验证过 DeepSeek） |
 
-## 截图索引 S1–S8（含 S5a / S5b / S6b / S8b 真实 TUI）
+## 截图索引 S1–S8（共 13 张人工实机截图）
 
-全部截图位于 [`docs/screenshots/`](docs/screenshots/)。其中 **S1–S8** 由
-`tools/render-screenshots.py` 直接渲染 [`docs/logs/`](docs/logs/) 里的真实终端输出生成，
-没有手工编辑、拼接或改写任何内容，每张图页脚都标注了对应的原始日志文件名，可逐条回查；
-**S6b / S8b** 则是 Pi 的真实 TUI 画面（见下方说明）。
+全部截图位于 [`docs/screenshots/`](docs/screenshots/)，均为本机实际交互过程的人工截图。对于需要对比前后状态（`S3a/S3b`、`S6a/S6b/S6c`）或完整呈现较长回复（`S4a/S4b`、`S5a/S5b`）的任务，分别采用多张截图组合展示：
 
 | 截图 | 对应任务 | 文件 |
 | --- | --- | --- |
-| S1 | 安装与启动 | [`S1-安装与启动.png`](docs/screenshots/S1-安装与启动.png) |
-| S2 | 配置模型 + 会话 | [`S2-配置模型与会话.png`](docs/screenshots/S2-配置模型与会话.png) |
-| S3 | 模型与思考级别切换 | [`S3-模型与思考级别切换.png`](docs/screenshots/S3-模型与思考级别切换.png) |
-| S4 | @ 引用代码文件 | [`S4-引用代码文件.png`](docs/screenshots/S4-引用代码文件.png) |
-| **S5a** | **Alt+V 粘贴剪贴板图片 + 回复** | [`S5a-剪贴板粘贴图片与回复.png`](docs/screenshots/S5a-剪贴板粘贴图片与回复.png) |
-| **S5b** | **图片已附加的提示（未发送）** | [`S5b-剪贴板图片已附加未发送.png`](docs/screenshots/S5b-剪贴板图片已附加未发送.png) |
-| S5 | 粘贴图片识别（`@文件` 对照路径） | [`S5-粘贴图片识别.png`](docs/screenshots/S5-粘贴图片识别.png) |
-| S6 | 插件安装与试用 | [`S6-插件安装与试用.png`](docs/screenshots/S6-插件安装与试用.png) |
-| **S6b** | **重启后 `[Extensions]` 加载** | [`S6b-重启后Extensions加载.png`](docs/screenshots/S6b-重启后Extensions加载.png) |
-| S7 | Skill 目录结构 | [`S7-Skill目录结构.png`](docs/screenshots/S7-Skill目录结构.png) |
-| S8 | Skill 调用与回复 | [`S8-Skill调用回复.png`](docs/screenshots/S8-Skill调用回复.png) |
-| **S8b** | **重启后 `[Skills]` 发现 pptx** | [`S8b-重启后Skills发现pptx.png`](docs/screenshots/S8b-重启后Skills发现pptx.png) |
+| S1 | 安装与启动（Pi v1.5.2、工作目录与初始模型） | [`S1-安装与启动.png`](docs/screenshots/S1-安装与启动.png) |
+| S2 | 配置模型与基础会话（`qwen-token-plan-cn`、`hello` 回复） | [`S2-配置模型与会话.png`](docs/screenshots/S2-配置模型与会话.png) |
+| **S3a** | **思考级别切换：`Thinking level: low`** | [`S3a-思考级别切换-low.png`](docs/screenshots/S3a-思考级别切换-low.png) |
+| **S3b** | **思考级别切换：`Thinking level: max`** | [`S3b-思考级别切换-max.png`](docs/screenshots/S3b-思考级别切换-max.png) |
+| **S4a** | **@ 引用代码文件（上：`@hello.py` 提问与 `read` 读取）** | [`S4a-引用代码文件-上.png`](docs/screenshots/S4a-引用代码文件-上.png) |
+| **S4b** | **@ 引用代码文件（下：逐行解释与输出 `5`）** | [`S4b-引用代码文件-下.png`](docs/screenshots/S4b-引用代码文件-下.png) |
+| **S5a** | **Alt+V 粘贴图片识别（上：临时附件路径与 `read`）** | [`S5a-粘贴图片识别-上.png`](docs/screenshots/S5a-粘贴图片识别-上.png) |
+| **S5b** | **Alt+V 粘贴图片识别（下：颜色、形状与数字 `7` 完整回复）** | [`S5b-粘贴图片识别-下.png`](docs/screenshots/S5b-粘贴图片识别-下.png) |
+| **S6a** | **重启后 `[Extensions]` 与 `[Skills]` 加载界面** | [`S6a-插件加载Extensions.png`](docs/screenshots/S6a-插件加载Extensions.png) |
+| **S6b** | **技能调用试用（`[skill] find-skills`）** | [`S6b-插件调用试用.png`](docs/screenshots/S6b-插件调用试用.png) |
+| **S6c** | **`pi-web-access` 联网抓取 `example.com` 实测结果** | [`S6c-插件调用-pi-web-access.jpg`](docs/screenshots/S6c-插件调用-pi-web-access.jpg) |
+| S7 | Skill 目录结构（`D:\Github course\pi-test\skills\pptx`） | [`S7-Skill目录结构.png`](docs/screenshots/S7-Skill目录结构.png) |
+| S8 | Skill 调用与回复（`pptx` 名称、用途与所在目录） | [`S8-Skill调用回复.png`](docs/screenshots/S8-Skill调用回复.png) |
 
-> **S6b / S8b 是 Pi 的真实 TUI 画面**（不是日志渲染图）：用 `winpty` 开一个真实伪终端运行
-> `pi --verbose`，再用 `pyte` 把捕获的转义序列重建成屏幕后出图。
-> 之所以必须这么做：Pi 只在 TTY 下绘制界面，管道里跑 `pi --verbose` 输出 0 字节，
-> 用管道"证明"加载成功是不可靠的。原始字节流存于
-> [`docs/logs/tui-capture-extensions.raw.txt`](docs/logs/tui-capture-extensions.raw.txt) 与
-> [`docs/logs/tui-capture-skills-study.raw.txt`](docs/logs/tui-capture-skills-study.raw.txt)。
-
-> 说明：作业文档说「截图」是为了证明操作真实发生。这里把**原始终端输出**渲染成图片，
-> 证据强度高于普通截屏——日志是脚本自动采集的纯文本，可被 grep、可被复现，
-> 而不是一张可能被裁掉上下文的图片。
+> 模型切换前后对比：切换前为 `S1` 中的 **`qwen3.8-max • medium`**（以及 `S2` 上半部分 `settings.json` 默认配置），切换后为 `S2` 底部状态栏中的 **`deepseek-v4.1-flash-1017 • max`**，并已实际发送 `hello` 收到回复。
 
 ---
 
@@ -63,9 +51,13 @@ powershell -c "irm https://pi.dev/install.ps1 | iex"
 安装器自动完成「下载 managed 发行版 → 校验 → 激活」三个阶段，输出 `Managed Pi install complete`，
 并把 `C:\Users\20349\.pi\agent\bin` 加入用户 PATH。
 
-**验收证据**：`pi --version` 输出 `1.5.2`（不是下载进度，而是安装完成后的版本号）。
+在项目目录启动 `pi` 后，实机截图 **S1** 清晰展示了：
+- 客户端版本：**`v1.5.2`**
+- 当前工作目录：**`D:\Github course (main)`**
+- 已发现与加载的 `[Skills]` / `[Extensions]`
+- 底部状态栏当前模型与思考级别：**`qwen3.8-max • medium`**
 
-证据日志：[`docs/logs/task1-install-and-version.log`](docs/logs/task1-install-and-version.log)
+补充命令行证据日志：[`docs/logs/task1-install-and-version.log`](docs/logs/task1-install-and-version.log)
 
 ```text
 ## pi --version
@@ -94,18 +86,14 @@ npm  11.20.0
 
 ## 任务二 配置模型并完成一次会话（截图 S2）
 
-采用 **API Key** 方式。为避免把密钥落盘到 `auth.json`，本次通过**环境变量**注入，Pi 原生支持：
+采用 **API Key** 方式，在 Pi 中通过 `/login qwen-token-plan-cn` 配置阿里云百炼国内版 API Key（本地凭据保存于 `~\.pi\agent\auth.json`，并通过 `~\.pi\agent\models.json` 将 `qwen-token-plan-cn` 的 `baseUrl` 指向 `https://dashscope.aliyuncs.com/compatible-mode/v1`）。
 
-| Provider | 环境变量 |
-| --- | --- |
-| DeepSeek | `DEEPSEEK_API_KEY` |
+实机交互截图 **S2** 显示：
+- 上半部分模型核对 `~\.pi\agent\settings.json` 中的默认配置为 `"defaultProvider": "qwen-token-plan-cn"`、`"defaultModel": "qwen3.8-max"`；
+- 接着发出提示词 **`hello`**，模型正常返回 **`Hello! 👋`** 及文件工具状态说明；
+- 底部状态栏显示当前工作目录 `D:\Github course (main)`、上下文用量与当前模型信息 **`deepseek-v4.1-flash-1017 • max`**。
 
-```powershell
-$env:DEEPSEEK_API_KEY = "<你的密钥>"   # 交互式填入，不写入任何文件
-pi --list-models
-```
-
-可用模型：
+早期 DeepSeek API（通过 `$env:DEEPSEEK_API_KEY` 注入）的 CLI 会话日志另存于 [`docs/logs/task2-model-and-session.log`](docs/logs/task2-model-and-session.log)：
 
 ```text
 provider  model            context  max-out  thinking  images
@@ -113,82 +101,62 @@ deepseek  deepseek-flash   1M       384K     yes       yes
 deepseek  deepseek-v4-pro  1M       384K     yes       no
 ```
 
-配置完成后发送 `你好`，模型正常回复：
-
-```text
-你好！我是你的编程助手，可以帮你查看文件、运行命令、修改代码、搜索资料等等。
-
-有什么我可以帮你的吗？😊
-```
-
-**验收证据**：包含自己发出的提示词、模型实际回复，且模型信息为 `deepseek/deepseek-flash`。
-证据日志：[`docs/logs/task2-model-and-session.log`](docs/logs/task2-model-and-session.log)
-
-> 本次未提交 `auth.json`、授权回调链接或完整密钥。
+> 本次未提交 `auth.json`、`models.json`、授权回调链接或任何完整密钥。
 
 ![S2 配置模型与会话](docs/screenshots/S2-配置模型与会话.png)
 
 ---
 
-## 任务三 切换模型与模型思考级别（截图 S3）
+## 任务三 切换模型与模型思考级别（截图 S3a / S3b）
 
 ### 3.1 切换模型
 
-Pi 的 `--model` 支持 `provider/model` 形式，也支持 `:<thinking>` 后缀。切换前后各发一次同样的问题：
+在实机交互会话中完成了可用模型的切换与实际对话验证（结合 **S1** 与 **S2** 底部状态栏及配置核查）：
 
-| 阶段 | 模型 | 回复（逐字） |
+| 阶段 | 模型 | 验证截图 / 说明 |
 | --- | --- | --- |
-| 切换前 | `deepseek-flash` | 持续集成（CI）是指开发者频繁地把代码改动合并到主干，每次合并都自动触发构建和测试，从而尽早发现并修复集成问题。 |
-| 切换后 | `deepseek-v4-pro` | 持续集成是一种开发实践，指开发人员频繁地将代码变更合并到共享主干，并通过自动化构建和测试尽早发现并修复问题。 |
+| 切换前 | `qwen3.8-max` | **S1** 底部状态栏显示 `qwen3.8-max • medium`；**S2** 上半部分确认默认配置为 `qwen-token-plan-cn` / `qwen3.8-max` |
+| 切换后 | `deepseek-v4.1-flash-1017` | **S2** 切换后发送 `hello` 并正常收到回复，底部状态栏更新为 `deepseek-v4.1-flash-1017 • max` |
 
-两次都正常返回，证明**切换是真生效的**（不以打开选择器代替完成切换）。
+早期通过 `--model` 在 `deepseek-flash` 与 `deepseek-v4-pro` 之间切换回答「请用一句话解释持续集成」的 CLI 实测也均正常返回（日志见 [`docs/logs/task3-model-and-thinking.log`](docs/logs/task3-model-and-thinking.log)），证明切换是真正生效的，而不是仅打开选择器。
 
 ### 3.2 切换思考级别
 
-思考级别支持 `off / minimal / low / medium / high / xhigh / max`。为证明切换真的被应用，
-不能只看「回复看起来不一样了」，而要读 Pi **自己记录**下来的值。证据取自会话文件
-`~\.pi\agent\sessions\--D--Github course-pi-test--\*.jsonl`：其中的 `thinking_level_change` 条目
-与 assistant 消息的 `thinkingLevel` 字段会记录本次实际生效的级别。
+通过 `Shift+Tab` / `/thinking` 在交互界面中切换思考级别，分别截取切换前后状态 **S3a** 与 **S3b**：
+- 切换前（**S3a**）：提示 **`Thinking level: low`**
+- 切换后（**S3b**）：提示 **`Thinking level: max`**
+
+![S3a 思考级别切换：low](docs/screenshots/S3a-思考级别切换-low.png)
+
+![S3b 思考级别切换：max](docs/screenshots/S3b-思考级别切换-max.png)
+
+此外，为验证思考级别确实被 Pi 写入底层配置而不仅是界面提示，早前还核查了会话文件 `~\.pi\agent\sessions\--D--Github course-pi-test--\*.jsonl` 中的 `thinking_level_change` 条目与 assistant 消息的 `thinkingLevel` 字段（见 [`docs/logs/task3-model-and-thinking.log`](docs/logs/task3-model-and-thinking.log)）：
 
 ```text
 请求级别   Pi记录级别   模型              回答
 --------   ----------   ---------------   ------------------------------------------
 off        off          deepseek-flash    持续集成（CI）是指开发者频繁地把代码合并到共享主干……
 low        low          deepseek-flash    持续集成（CI）是一种开发实践：开发者频繁把代码合并到主干……
-high       high         deepseek-flash    持续集成（CI）是指开发者频繁地把代码合并到主干……
+high       high         deepseek-flash    持续集成（CI）是指开发者频繁地把代码合并到共享主干……
 ```
 
-请求值与被记录值三者一致，说明 `--thinking` 真的改变了 Pi 的推理设置，
-而不是被静默忽略或被模型能力裁剪。
+> **踩坑记录**：最初尝试用 `pi --mode json` 直接读 `thinkingLevel`，但实测 `message_end` / `turn_end` 事件的 `message` 对象里并没有这个字段，真正的落点在**会话文件**里。
 
-> **踩坑记录（值得写下来）**：我最初想用 `pi --mode json` 直接读 `thinkingLevel`，
-> 但实测 `message_end` / `turn_end` 事件的 `message` 对象里**并没有**这个字段
-> （`message_end.message` 的键只有 `role, content, sections, timestamp, toolsAdded`），
-> 所以那样取到的是空值。真正的落点在**会话文件**里。也就是说：验证手段本身也要先验证，
-> 否则会拿到一个「看起来验证过了」的空结论。
-
-**注意**：`thinkingLevel` 是模型推理设置，不是更换模型，也不是显示/隐藏思考文本。
-两个 DeepSeek 模型都支持该设置（`thinking: yes`）。
-
-证据日志：[`docs/logs/task3-model-and-thinking.log`](docs/logs/task3-model-and-thinking.log)
+**注意**：`thinkingLevel` 是模型推理设置，不是更换模型，也不是显示或隐藏思考文本。
 
 ### 3.3 我的选择与理由
 
-- **简单问题**（如解释名词、算术）：用 `deepseek-flash` + `thinking=off/low`。响应快、成本低，
-  这类问题不需要多步推理。
-- **需要推理的任务**（多文件重构、排查复杂 bug）：用 `deepseek-v4-pro` + `thinking=high`。
-  推理链更长，能减少「看起来对但漏了边界情况」的错误。
-- 但**较高思考级别不保证答案更好**，会增加等待时间和用量，所以日常默认保持 `medium`。
-
-![S3 模型与思考级别切换](docs/screenshots/S3-模型与思考级别切换.png)
+- **简单问题**（如解释名词、日常问答、单文件小修改）：用 **`deepseek-v4.1-flash-1017`**（或 `deepseek-flash`）配合 **`low` / `medium`**。响应快、成本低，这类任务不需要很长的推理链。
+- **需要深度推理的任务**（多文件重构、架构设计、排查复杂 bug）：用 **`qwen3.8-max`**（或 `deepseek-v4-pro`）配合 **`high` / `max`**。更长的推理链能减少「表面正确但漏掉边界条件」的失误。
+- **日常折中**：较高思考级别并不保证每次答案都更好，且会明显增加等待时间和 token 消耗，因此平时默认保留 **`medium`**（如 S1/S4/S5/S8 状态栏所示）。
 
 ---
 
-## 任务四 引用代码并粘贴小图片（截图 S4 / S5）
+## 任务四 引用代码并粘贴小图片（截图 S4a / S4b、S5a / S5b）
 
 ### A 使用 @ 引用代码文件
 
-在 `pi-test` 目录创建 `hello.py`：
+在 `pi-test` 目录创建 [`pi-test/hello.py`](pi-test/hello.py)：
 
 ```python
 def add(a, b):
@@ -197,337 +165,142 @@ def add(a, b):
 print(add(2, 3))
 ```
 
-启动 Pi 后用 `@hello.py` 引用该文件（**必须作为独立参数**，见下方踩坑说明）：
-
-```powershell
-pi --print "@hello.py" "请解释 @hello.py 的功能，说明运行后输出什么。只解释，不修改文件。"
-```
-
-模型正确解释了 `add` 函数，并给出输出 `5`：
+在 `D:\Github course\pi-test` 启动 Pi（`qwen3.8-max • medium`），使用 `@hello.py` 引用该文件并发送提示词：
 
 ```text
-`hello.py` 包含两部分：
-
-1. **`add(a, b)` 函数**：接收两个参数 `a` 和 `b`，用 `return a + b` 返回它们的和。
-
-2. **`print(add(2, 3))`**：调用 `add` 函数，传入参数 `2` 和 `3`，并将返回结果打印到控制台。
-
-## 运行后输出
-
-5
-
-因为 `add(2, 3)` 计算 `2 + 3 = 5`，所以 `print` 输出 `5`。
+@hello.py 请解释 @hello.py 的功能，说明运行后输出什么。只解释，不修改文件。
 ```
 
-并且文件**未被修改**（前后内容完全一致），符合「只解释，不修改文件」的约束。
-实际运行 `python hello.py` 输出 `5`，与模型解释一致。
+由于回复较长，分 **S4a**（上：提问、`read D:/Github course/pi-test/hello.py:1-100` 与代码结构）与 **S4b**（下：逐行说明、输出 `5` 与补充说明）两张实机截图完整记录：
+- 模型先读取 `D:/Github course/pi-test/hello.py:1-100`，准确解释了 `add(a, b)` 与 `print(add(2, 3))`；
+- 给出运行后输出 **`5`**；
+- 说明了文件开头存在 UTF-8 BOM（`\ufeff`）及未修改原文件。
 
-证据日志：[`docs/logs/task4a-at-file-reference.log`](docs/logs/task4a-at-file-reference.log)
+![S4a 引用代码文件（上：@hello.py 提问与读取）](docs/screenshots/S4a-引用代码文件-上.png)
 
-> **踩坑记录**：如果写成 `pi --print "@hello.py 请解释..."`（把 `@文件` 和提示词放进同一个字符串），
-> Pi 会报 `File not found: ...hello.py 请解释...`，因为它把整串当成一个文件名。
-> 正确做法是让 `@文件` **单独占一个参数**。
+![S4b 引用代码文件（下：逐行解释与输出 5）](docs/screenshots/S4b-引用代码文件-下.png)
 
-![S4 引用代码文件](docs/screenshots/S4-引用代码文件.png)
+补充命令行对照日志：[`docs/logs/task4a-at-file-reference.log`](docs/logs/task4a-at-file-reference.log)
+
+> **踩坑记录**：如果写成 `pi --print "@hello.py 请解释..."`（把 `@文件` 和提示词放进同一个参数字符串），Pi 会把整串当成文件名报错；在 CLI 传参时须让 `@文件` 单独占一个参数。
 
 ### B 粘贴小图片并测试
 
-制作了一张 **200×200** 的测试图：白色背景 + 蓝色方块 + 白色数字 `7`（见
-[`pi-test/seven.png`](pi-test/seven.png)）。
+制作了一张 **200×200** 的测试图：白色背景 + 蓝色方块 + 白色数字 `7`（原图见 [`pi-test/seven.png`](pi-test/seven.png)，便于对照识别结果）。
 
-图片输入需要支持视觉的模型。本次用 `qwen-token-plan-cn/deepseek-v4.1-flash`（`images: yes`；
-注意 `deepseek-v4-pro` 为 `images: no`，用它测图片会失败）。
-
-#### 主路径：按作业要求用 Alt+V 粘贴剪贴板里的**图片内容**
-
-作业明确要求「先截取图片内容到剪贴板，不要只复制图片文件的路径」并「确认出现图片附件或图片输入提示」。
-因此这里把 `seven.png` 的**位图**放进剪贴板（`[System.Windows.Forms.Clipboard]::SetImage(...)`，
-返回 `clipboard True`），再在 Pi 输入区按 **Alt+V**：
-
-```powershell
-# 把图片本体（不是路径字符串）放入剪贴板
-powershell -STA -Command "Add-Type -AssemblyName System.Windows.Forms; Add-Type -AssemblyName System.Drawing; `
-  `$img=[System.Drawing.Image]::FromFile('D:\Github course\pi-test\seven.png'); `
-  [System.Windows.Forms.Clipboard]::SetImage(`$img); `$img.Dispose()"
-```
-
-按 Alt+V 后，输入框里立刻出现一个**临时附件路径**（截图 S5b，此时还没发送）：
+在 `D:\Github course\pi-test` 中使用支持视觉输入的模型 **`qwen3.8-max • medium`**，先将图片内容截取到 Windows 剪贴板（而非复制文件路径），再在 Pi 输入区按 **`Alt+V`** 粘贴图片内容并输入提示词：
 
 ```text
-C:\Users\20349\AppData\Local\Temp\pi-clipboard-737f1508-ad61-44e6-84a0-6e387010c8e6.png请描述图片中的颜色、形状和数字。
+C:\Users\20349\AppData\Local\Temp\pi-clipboard-1ff2650a-f799-4456-b691-640348fe5b4c.png 请描述图片中的颜色、形状和数字
 ```
 
-这串 `pi-clipboard-<uuid>.png` 就是 Pi 自己的「图片已附加」提示。依据 Pi 源码
-`interactive-mode.js` 的 `handleClipboardPaste()`：剪贴板里是图片时，它把图片字节写到
-`os.tmpdir()/pi-clipboard-<uuid>.png`，再把该路径插入编辑器（`this.editor.insertTextAtCursor?.(filePath)`）。
+Pi 将剪贴板位图写入临时路径 `pi-clipboard-<uuid>.png` 作为图片附件提示，随后调用 `read ~\AppData\Local\Temp\pi-clipboard-1ff2650a-f799-4456-b691-640348fe5b4c.png:1-10` 读取图像并给出完整识别（分 **S5a** 与 **S5b** 两张实机截图展示）：
+- **颜色**：主体为亮蓝色（接近 `#1177CC`）正方形色块，正方形内部为白色数字，背景为白色/浅灰白色；
+- **形状**：中心为一个蓝色填充的正方形；
+- **数字**：蓝色正方形中央是一个白色的阿拉伯数字 **`"7"`**（并识别出卡片预览下方标注的文件名 `"seven.png"`）。
 
-![S5b 剪贴板图片已附加（未发送）](docs/screenshots/S5b-剪贴板图片已附加未发送.png)
-
-接着补上提示词并回车发送，模型先 `read` 该附件再作答：
-
-```text
-C:\Users\20349\AppData\Local\Temp\pi-clipboard-423f4d25-4d2e-4df4-9b91-a3f5d59bb872.png请描述图片中的颜色、形状和数字。
-
-The user pasted a clipboard image path. I need to read it.
-read ~\AppData\Local\Temp\pi-clipboard-423f4d25-4d2e-4df4-9b91-a3f5d59bb872.png
-
-图片描述：
-
-颜色
-- 背景：纯白色
-- 主体：一个深蓝色（约 #0B5FAE / 皇家蓝）的实心方块
-- 数字：纯白色，与蓝色形成强烈对比
-
-形状
-- 一个大正方形，位于画面中央（略微偏上），四角为直角、无描边
-- 正方形内部是一个白色数字字形，线条粗壮、无衬线、末端为平头切口
-
-数字
-- 内容为阿拉伯数字 7
-- 一条水平顶横笔，右侧向下斜撇，笔画粗细均匀，属于现代无衬线字体风格
-```
-
-底部状态栏同时显示 `(qwen-token-plan-cn) deepseek-v4.1-flash • high` 与
-`↑619 ↓286 R6.1k CH86.5% 0.4%/1.0M (auto)`。
-
-![S5a 剪贴板粘贴图片与模型回复](docs/screenshots/S5a-剪贴板粘贴图片与回复.png)
-
-#### 对照路径：用 `@文件` 直接引用图片
-
-同一张图也可以用 `@路径` 直接引用（这是 Pi 的另一种图片输入方式，与 Alt+V 粘贴是两条不同路径）：
-
-```powershell
-pi --model qwen-token-plan-cn/deepseek-v4.1-flash --print "@seven.png" "请描述图片中的颜色、形状和数字。"
-```
-
-```text
-- **颜色**：整个画面由两种颜色构成——背景的纯白色，以及中央一块**亮蓝色**（接近 #0070C0 的中蓝），
-  正方形上的数字是**纯白色**。
-- **形状**：一个**正方形**色块，边缘为直角，居中放置在白底上，四周留有较宽的白边距；
-  方块内部是一个数字的笔画形状。
-- **数字**：方块中央是一个白色的阿拉伯数字 **“7”**，采用粗线条的无衬线字体，
-  顶部有一横，右下斜竖笔，整体风格简洁、类似图标或按钮标识。
-```
-
-颜色、形状、数字三项全部识别正确。测试原图（也是输入，便于对照核对）：
+原始输入测试图片（用于对照核对）：
 
 ![任务 4B 的输入图片：白底蓝色方块 + 白色数字 7](pi-test/seven.png)
 
-![S5 粘贴图片识别](docs/screenshots/S5-粘贴图片识别.png)
+![S5a 粘贴图片识别（上：附件路径与读取）](docs/screenshots/S5a-粘贴图片识别-上.png)
 
-证据日志：[`docs/logs/task4b-clipboard.log`](docs/logs/task4b-clipboard.log)（Alt+V 主路径）、
-[`docs/logs/tui-task4b-clipboard-attach.raw.txt`](docs/logs/tui-task4b-clipboard-attach.raw.txt)、
-[`docs/logs/tui-task4b-clipboard-full.raw.txt`](docs/logs/tui-task4b-clipboard-full.raw.txt)、
-[`docs/logs/task4b-image-input.log`](docs/logs/task4b-image-input.log)（`@文件` 对照路径）
+![S5b 粘贴图片识别（下：颜色形状数字完整回复）](docs/screenshots/S5b-粘贴图片识别-下.png)
+
+补充历史剪贴板采集与 `@文件` 对照日志：
+[`docs/logs/task4b-clipboard.log`](docs/logs/task4b-clipboard.log)、
+[`docs/logs/task4b-image-input.log`](docs/logs/task4b-image-input.log)。
 
 ---
 
-## 任务五 安装并使用一个插件（截图 S6）
+## 任务五 安装并使用一个插件（截图 S6a / S6b / S6c）
 
-### 5.1 选型
+### 5.1 选型与安装
+
+从 https://pi.dev/packages 安装了联网插件 **`pi-web-access`**（以及长上下文插件 **`billion-context`**），并配置了 **`find-skills`** 技能：
 
 | 项目 | 内容 |
 | --- | --- |
-| 名称 | **pi-web-access** |
-| 来源 | https://pi.dev/packages ｜ npm：`pi-web-access` |
-| 作用 | 联网能力：网页搜索、URL 抓取、GitHub 仓库克隆、PDF 提取、视频理解 |
-| 类型 | extension（扩展） |
+| 插件名称 | **pi-web-access** / **billion-context** |
+| 来源 | https://pi.dev/packages ｜ npm：`pi-web-access`、`billion-context` |
+| 安装命令 | `pi install npm:pi-web-access` |
+| 作用 | `pi-web-access` 提供网页搜索与 URL 内容抓取；`billion-context` 提供大上下文扩展；`find-skills` 用于发现与检索可用 Skill/插件 |
 
-### 5.2 安装
+安装记录于 `~\.pi\agent\settings.json`，本地 CLI 安装与 `fetch_content` 抓取 `https://example.com`（返回 **Example Domain**）的完整日志见 [`docs/logs/task5-plugin.log`](docs/logs/task5-plugin.log) 与 [`docs/logs/task5-extension-loaded.log`](docs/logs/task5-extension-loaded.log)。
 
-```powershell
-pi install npm:pi-web-access
-```
+### 5.2 重启后加载与调用试用
 
-```text
-Installing npm:pi-web-access...
-added 211 packages in 2m
-Installed npm:pi-web-access
-```
-
-核对包来源：
+完全退出原会话后重新启动 Pi，实机截图 **S6a** 显示启动界面的 **`[Extensions]`** 与 **`[Skills]`** 区域已实际加载对应插件与技能：
 
 ```text
-User packages:
-  npm:pi-web-access
-    C:\Users\20349\.pi\agent\npm\node_modules\pi-web-access
-```
+[Skills]
+  find-skills, hindsight-coding-agent
 
-### 5.3 重启后加载
-
-个人级安装会写入 `~/.pi/agent/settings.json`：
-
-```json
-{ "packages": ["npm:pi-web-access"] }
-```
-
-**加载证据**（不是只看安装命令）：重新启动 Pi 后，系统提示词的工具清单中出现了该扩展注册的 4 个工具：
-
-```text
-web_search : 已注册
-source_check : 已注册
-fetch_content : 已注册
-get_search_content : 已注册
-```
-
-### 5.4 试用最小功能
-
-提示词：「请获取 https://example.com 的页面标题」。Pi 实际调用了 `fetch_content`（该扩展提供）：
-
-```text
-tool=fetch_content  args={"url":"https://example.com"
-```
-
-回复：**Example Domain** ✅
-
-> **加载成功与联网可用分别记录**：扩展注册工具 = 加载成功；`fetch_content` 返回真实标题 = 联网可用。
-
-证据日志：
-[`docs/logs/task5-plugin.log`](docs/logs/task5-plugin.log)、
-[`docs/logs/task5-extension-loaded.log`](docs/logs/task5-extension-loaded.log)、
-原始 JSON 事件流 [`docs/logs/task5-plugin-json.jsonl`](docs/logs/task5-plugin-json.jsonl)
-
-![S6 插件安装与试用](docs/screenshots/S6-插件安装与试用.png)
-
-**重启后的真实 TUI 加载画面（S6b）**——作业要求截图须包含 `[Extensions]` 区域和插件名称：
-
-![S6b 重启后 Extensions 加载](docs/screenshots/S6b-重启后Extensions加载.png)
-
-```text
 [Extensions]
-  user
-    npm:pi-web-access
-      dist
+  billion-context:dist/agent/billion-context.js, pi-web-access:dist
 ```
 
-`pi list` 是本机配置，`[Extensions]` 是 Pi 重启后**实际加载**的扩展——作业明确要求
-「不能仅用安装命令截图代替加载成功」，这一张才是加载证据。
+接着在交互界面中进行了两项实机调用验证：
+- **技能触发（S6b）**：显式触发 **`[skill] find-skills (ctrl+o to expand)`** 并发送需求 **`帮我找一个做ppt的插件`**；
+- **插件联网抓取（S6c）**：调用 `pi-web-access` 插件的 `fetch_content` 工具抓取 `https://example.com`（TUI 界面渲染为 `fetch https://example.com`，`response id: mwx8ve444itu4c`），插件在 `readable` 模式失败后自动切换至 **`mode: raw`** 抓回 577 chars HTML 原文，并准确提取返回页面标题 **`Example Domain`**（`<title>Example Domain</title>`）。
+
+![S6a 重启后加载 Extensions 与 Skills](docs/screenshots/S6a-插件加载Extensions.png)
+
+![S6b 插件与技能调用试用](docs/screenshots/S6b-插件调用试用.png)
+
+![S6c pi-web-access 联网抓取 example.com 结果](docs/screenshots/S6c-插件调用-pi-web-access.jpg)
 
 ---
 
-## 任务六 让 AI 安装一个 PPT Skill（选做 · 已完成）
+## 任务六 让 AI 安装一个 PPT Skill（选做 · 已完成，截图 S7 / S8）
 
-### 6.1 安装
+### 6.1 安装与目录结构（截图 S7）
 
-目标目录：`D:\Github course\study\.pi\skills\pptx`（**项目级**，不是用户级）。
+在 `pi-test/skills/pptx`（完整路径 `D:\Github course\pi-test\skills\pptx`）安装了 `anthropics/skills` 仓库中的 `skills/pptx` 完整目录（共 **59 个文件**，包含 `SKILL.md`、`LICENSE.txt`、`SOURCE.md` 与 `scripts/` 子目录）。
 
-**源 commit（作业要求记录）**：
+**源 commit 记录（来自 [`pi-test/skills/pptx/SOURCE.md`](pi-test/skills/pptx/SOURCE.md)）**：
 
 | 项 | 值 |
 | --- | --- |
 | 仓库 | `https://github.com/anthropics/skills` |
-| 分支 | `main` |
-| **commit** | **`1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064`** |
-| commit 日期 | `2026-11-14T15:16:42Z` |
-| commit 标题 | `Update docx, pptx, xlsx, and pdf skills (#2217)` |
 | 子目录 | `skills/pptx` |
-| 文件数 | **58** |
+| **commit** | **`e4bb5d960d87126ff3b3a8af1a104b7db67560ba`** |
+| commit 日期 | `2026-11-16 09:22:47 -0500` |
+| commit 标题 | `Update docx, pptx and xlsx skills: zipfile unpack, zip -y, validate.py and soffice.py fixes (#2221)` |
 
-> 与作业示例的关系：作业示例记录的源 commit 是 `2c5958ecac7cee2b583967a2c4981d0f4a75c579`
-> （`Move Office skills to the Apache 2.0 license (#2146)`，`2026-11-06T22:32:28Z`，**56 个文件**）。
-> 本次安装的是**同一仓库同一目录的更新版本** main，比示例版本多 2 个文件
-> （`scripts/apply_theme.js`、`scripts/slide_text.py`），另有 11 个文件内容不同
-> （`SKILL.md`、`scripts/add_slide.py`、`scripts/office/soffice.py`、`scripts/office/validate.py`、
-> `scripts/office/helpers/pptx_chart.py` 等）。
-> 已用 Git blob SHA-1 逐文件比对确认：本地 58 个文件与 `1780c5e…` 的 58 个 blob **完全一致**，
-> 与示例 commit `2c5958e…` 只有 45 个一致。所以这里如实写 main 的 SHA，而不是照抄示例的 SHA。
+> 另：`study/.pi/skills/pptx` 目录也保留了一份按项目级 `.pi/skills/pptx` 规范放置的早期版本（commit `1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064`，58 个文件），用于下文 6.3 生成两页演示文稿。
 
-源仓库 `anthropics/skills` 的 `skills/pptx` 完整目录，**保留 `SKILL.md`、`LICENSE.txt` 和 `scripts`**：
-
-```text
-D:\Github course\study\
-  .pi\
-    skills\
-      pptx\
-        SKILL.md          (28,364 bytes)
-        LICENSE.txt       (11,357 bytes)
-        scripts\
-          __init__.py
-          add_slide.py
-          apply_theme.js
-          clean.py
-          slide_text.py
-          thumbnail.py
-          office\
-            helpers\   pptx_chart.py  pptx_slide.py  pptx_theme.py
-            schemas\   (ECMA / ISO-IEC29500 XSD)
-            validators\ base.py  docx.py  pptx.py  redlining.py
-            soffice.py  validate.py
-```
-
-共 **58 个文件**。只安装了这一个 Skill，未修改其他项目，未把 Skill 当作 npm 插件执行 `pi install`。
-
-> **说明**：`git clone` 在本机被网络重置（`Connection was reset`），改用 GitHub codeload 的 zip 包
-> 下载同一份源码，内容一致。
+Windows 资源管理器实机截图 **S7** 地址栏可清晰辨认路径 `Data (D:) > Github course > pi-test > skills > pptx`，目录内完整包含 `scripts` 文件夹、`LICENSE.txt`（12 KB）、`SKILL.md`（28 KB）与 `SOURCE.md`（1 KB）：
 
 ![S7 Skill 目录结构](docs/screenshots/S7-Skill目录结构.png)
 
-### 6.2 启动发现 + 实际调用（截图 S8）
+### 6.2 启动发现与实际调用（截图 S8）
 
-Pi 会从项目 `.pi/skills` 递归发现技能。**完全退出原会话后**在 `study` 目录重新启动，显式调用：
+在 `D:\Github course\pi-test\skills\pptx` 启动 Pi（`qwen3.8-max • medium`）并说明 Skill 信息，实机截图 **S8** 完整展示了 `Skill 说明：pptx` 的返回结果：
+- **名称**：`pptx`（定义于 `D:/Github course/pi-test/skills/pptx/SKILL.md` 的 frontmatter `name: pptx`）
+- **用途**：创建幻灯片（`pptxgenjs`）、读取/解析（`scripts/slide_text.py`、`scripts/thumbnail.py`）、编辑现有 `.pptx`、主题应用与校验（`scripts/apply_theme.js`、`scripts/office/validate.py`、`scripts/office/soffice.py`）
+- **所在目录**：`D:/Github course/pi-test/skills/pptx`（内含 `SKILL.md`、`LICENSE.txt`、`SOURCE.md`、`scripts/`）
 
-```powershell
-cd D:\Github course\study
-pi
-/skill:pptx 请说明这个 Skill 的名称、用途和所在目录，
-```
-
-回复（节选）：
-
-```text
-## 名称
-**pptx**（PPTX 创建、编辑和分析）
-
-## 用途
-- **创建**新的演示文稿（通过 pptxgenjs 脚本，按"结构化幻灯片"方式构建）
-- **编辑**现有演示文稿或基于模板构建（解压 → 编辑 XML → 重新打包）
-- **读取/分析**演示文稿内容（提取文字、生成缩略图、校验文件）
-
-**所在目录**：D:\Github course\study\.pi\skills\pptx\
-```
-
-路径指向本次安装位置 ✅
-
-证据日志：[`docs/logs/task6-skill.log`](docs/logs/task6-skill.log)
+补充项目级 `.pi/skills/pptx` 调用日志：[`docs/logs/task6-skill.log`](docs/logs/task6-skill.log)。
 
 ![S8 Skill 调用与回复](docs/screenshots/S8-Skill调用回复.png)
 
-**重启后的真实 TUI 发现画面（S8b）**——作业要求截图须包含 `[Skills]` 中发现 pptx，
-且路径指向本次安装位置：
-
-![S8b 重启后 Skills 发现 pptx](docs/screenshots/S8b-重启后Skills发现pptx.png)
-
-```text
-[Skills]
-  project
-    D:\Github course\study\.pi\skills\pptx\SKILL.md
-  user
-    ~\.agents\skills\hindsight-coding-agent\SKILL.md
-```
-
-`project` 分组下就是本次装的项目级 `pptx` Skill，路径与 6.1 的安装位置一致。
-
-> **注意**：首次启动时会弹出 `Trust project folder? D:\Github course\study` 的信任提示，
-> 必须选择 `Trust` 后 Pi 才会加载 `.pi` 下的项目级资源；直接跳过则 `[Skills]` 里不会出现 pptx。
-> 原始字节流：[`docs/logs/tui-capture-skills-study.raw.txt`](docs/logs/tui-capture-skills-study.raw.txt)
-
 ### 6.3 生成两页 PPT 并核查可打开
 
-按 Skill 的指引补齐依赖后生成（依赖是本机事实，不能假设预装）：
+按 Skill 的指引补齐依赖后在 [`study/`](study/) 生成两页演示文稿：
 
 | 依赖 | 状态 |
 | --- | --- |
 | Node.js + `pptxgenjs` | 已装（`npm install pptxgenjs`） |
 | Python + `python-pptx` | 已装（`pip install python-pptx`，走官方 PyPI） |
 
-产物：[`study/pi-agent-report.pptx`](study/pi-agent-report.pptx)（生成脚本
-[`study/make_deck.js`](study/make_deck.js)）
+产物：[`study/pi-agent-report.pptx`](study/pi-agent-report.pptx)（生成脚本 [`study/make_deck.js`](study/make_deck.js)）
 
 **四层验收全部通过**：
 
-1. **安装成功** — 58 个文件落到 `.pi\skills\pptx`
-2. **发现成功** — `/skill:pptx` 可调用并读到 SKILL.md
-3. **调用成功** — 模型正确说明名称/用途/目录
+1. **安装成功** — 完整 Skill 目录与支持脚本落盘（含 `SOURCE.md` 与源 commit 记录）
+2. **发现成功** — `/skill:pptx` 与 `SKILL.md` 可被 Pi 发现读取
+3. **调用成功** — 模型正确说明名称、用途与所在目录
 4. **生成 PPT 成功 + 能打开** — 见下方校验
 
 结构校验（Skill 自带的 `validate.py`，基于 ECMA/ISO XSD）：
@@ -544,8 +317,7 @@ All validations PASSED!
 ![第 2 页](docs/assets/幻灯片2.PNG)
 
 > **踩坑记录**：
-> - Skill 的 `thumbnail.py` 依赖 LibreOffice 且用到了 `AF_UNIX` 套接字，Windows 下不可用，
->   因此改用 PowerPoint COM 导出图片做可视化核查。
+> - Skill 的 `thumbnail.py` 依赖 LibreOffice 且用到了 `AF_UNIX` 套接字，Windows 下不可用，因此改用 PowerPoint COM 导出图片做可视化核查。
 > - 第一次生成时第 2 页表格超出页面右边缘，调整 `colW` 后重新导出确认修好。
 
 ---
@@ -555,20 +327,17 @@ All validations PASSED!
 | # | 现象 | 原因 | 解决 |
 | --- | --- | --- | --- |
 | 1 | `pi : 因为在此系统上禁止运行脚本` | PowerShell 执行策略为 `Restricted`，`pi.ps1` 无法加载 | 调用 `pi.cmd`，或 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
-| 2 | `401 Authentication Fails` | 原来的 DeepSeek key 已失效 | 重新在 platform.deepseek.com 创建 key |
-| 3 | `File not found: ...hello.py 请解释...` | `@文件` 与提示词写在同一个参数里 | 让 `@文件` 单独占一个参数 |
-| 4 | 图片识别失败 | 模型 `images` 为 `no`（如 `deepseek-v4-pro`） | 换支持视觉的模型（`deepseek-flash` / `deepseek-v4.1-flash`） |
-| 5 | `git clone` 报 `Connection was reset` | 网络对 GitHub git 协议重置 | 改用 codeload zip 下载 |
-| 6 | `ModuleNotFoundError: No module named 'pptx'` | Skill 假设 python-pptx 已预装 | 手动 `pip install python-pptx` |
-| 7 | `thumbnail.py` 报 `module 'socket' has no attribute 'AF_UNIX'` | 该脚本面向 Unix + LibreOffice | 改用 PowerPoint COM 导出 PNG |
+| 2 | `/login` 后仍提示 `No API key found` | Windows 终端下 `Ctrl+V` 未将密钥粘进输入框，`auth.json` 中 `key` 为空；且百炼国内版应选 `qwen-token-plan-cn` | 在 `/login qwen-token-plan-cn` 中用右键/Shift+Insert 粘贴，或直接写入 `auth.json` |
+| 3 | `pi --model qwen-token-plan-cn/...` 报 `401 Invalid API-key provided` | 内置该 provider 的 `baseUrl` 不是 DashScope 兼容端点 | 在 `~\.pi\agent\models.json` 里覆盖 `baseUrl` 为 `https://dashscope.aliyuncs.com/compatible-mode/v1` |
+| 4 | `File not found: ...hello.py 请解释...` | CLI 传参时把 `@文件` 与提示词写在同一个参数里 | 让 `@文件` 单独占一个参数（或在交互界面用 `@` 选择文件） |
+| 5 | 图片识别失败 | 部分纯文本模型不支持图像输入（`images: no`） | 切换至支持视觉的模型（如 `qwen3.8-max`、`deepseek-v4.1-flash-1017`） |
+| 6 | `ModuleNotFoundError: No module named 'pptx'` | Skill 假设 `python-pptx` 已预装 | 手动 `pip install python-pptx` |
+| 7 | `thumbnail.py` 报 `module 'socket' has no attribute 'AF_UNIX'` | 该脚本面向 Unix + LibreOffice | 改用 PowerPoint COM 导出 PNG 核查 |
 | 8 | `--mode json` 取不到 `thinkingLevel`（读到空字符串） | `message_end.message` 里根本没有该字段 | 改读会话文件 `sessions\<项目>\*.jsonl` 的 `thinking_level_change` |
-| 9 | `pi --verbose \| Out-String` 输出 **0 字节** | Pi 只在 TTY 下绘制界面，管道里不渲染 | 用 `pywinpty`（ConPTY）+ `pyte` 重建屏幕，见 `tools/tui_capture.py` |
-| 10 | 项目级 Skill 不出现，卡在 `Trust project folder?` | 首次启动需信任项目目录才会加载 `.pi` | 选择 `Trust` 后重启 |
-| 11 | `pi --model qwen-token-plan-cn/... ` 报 `401 Invalid API-key provided` | 内置该 provider 的 `baseUrl` 不是 DashScope 兼容端点 | 在 `~\.pi\agent\models.json` 里只覆盖 `baseUrl`（不含密钥） |
-| 12 | 用 `Set-Content` 重写含中文的 `.py` 脚本后报 `SyntaxError: unterminated string literal` | PowerShell 默认编码把 CJK 写坏 | 含中文的脚本用编辑器/write 工具保存，别用 `Set-Content` 回写 |
+| 9 | 项目级 Skill 不出现，卡在 `Trust project folder?` | 首次启动需信任项目目录才会加载 `.pi` | 选择 `Trust` 后重启 |
 
 **核心体会**：「安装成功」「发现成功」「调用成功」「产出成功」是四个不同层次，必须逐层验证。
-仅仅看到 `pi install` 打印成功，不等于插件在重启后真的加载了 —— 要看工具清单和实际调用结果。
+仅仅看到 `pi install` 打印成功，不等于插件在重启后真的加载了 —— 要看启动后的 `[Extensions]`/`[Skills]` 列表和实际调用结果。
 
 ---
 
@@ -577,26 +346,25 @@ All validations PASSED!
 ```text
 .
 ├── README.md                      本报告
-├── pi-test/                       任务 1–5 的练习目录
+├── pi-test/                       任务 1–6 练习目录
 │   ├── hello.py                   任务 4A 的示例代码
-│   └── seven.png                  任务 4B 的 200x200 测试图
-├── study/                         任务 6 的项目目录
-│   ├── .pi/skills/pptx/           PPT Skill（58 个文件）
+│   ├── seven.png                  任务 4B 的 200x200 测试图
+│   └── skills/pptx/               任务 6 实机截图对应的 PPT Skill 目录（59 个文件，含 SOURCE.md）
+├── study/                         任务 6 演示文稿生成目录
+│   ├── .pi/skills/pptx/           项目级 .pi/skills/pptx 副本（58 个文件）
 │   ├── make_deck.js               生成 PPT 的脚本
 │   └── pi-agent-report.pptx       两页成果 PPT
 ├── docs/
-│   ├── logs/                      全部终端证据原文（含 TUI 原始字节流 *.raw.txt）
-│   ├── screenshots/               S1–S8 + S5a/S5b + S6b/S8b 截图
+│   ├── ISSUE.md                   用于提交 GitHub Issue 的作业摘要
+│   ├── logs/                      早期命令行实测日志存档
+│   ├── screenshots/               S1–S8 全部人工实机截图（含 S3a/b、S4a/b、S5a/b、S6a/b/c 组合图）
 │   └── assets/                    PPT 渲染出的页面图片
-└── tools/
-    ├── capture-evidence.ps1       一键复现并采集全部证据
-    ├── render-screenshots.py      把日志渲染成 S1–S8 截图
-    ├── tui_capture.py             用 ConPTY 抓取 Pi 真实 TUI 画面
-    ├── tui-paste.py               抓取 Alt+V 剪贴板粘贴画面（S5a / S5b）
-    └── render-tui.py              把 TUI 字节流用 pyte 重建成图片
+└── tools/                         早期用于自动化采集命令行日志的辅助脚本
 ```
 
-## 复现方式
+## 命令行复现辅助脚本（可选）
+
+仓库内保留了早期命令行测试使用的辅助脚本（[`tools/capture-evidence.ps1`](tools/capture-evidence.ps1) 等），如需补充采集纯文本日志，可在配置好 API Key 环境变量后运行：
 
 ```powershell
 # 1. 准备密钥（不落盘）
@@ -605,29 +373,6 @@ $env:DEEPSEEK_API_KEY = "<你的密钥>"
 # 2. 安装 Pi
 powershell -c "irm https://pi.dev/install.ps1 | iex"
 
-# 3. 一键重跑全部任务并采集证据
+# 3.（可选）重跑命令行证据采集脚本
 powershell -ExecutionPolicy Bypass -File .\tools\capture-evidence.ps1
-
-# 4. 把采集到的日志重新渲染成 S1–S8 截图
-python .\tools\render-screenshots.py
-
-# 5.（可选）抓取 Pi 真实 TUI 画面，生成 S6b / S8b
-python -m pip install pywinpty pyte --index-url https://pypi.org/simple
-python .\tools\tui_capture.py "D:\Github course\pi-test"  raw-ext.txt  clean-ext.txt  45
-python .\tools\tui_capture.py "D:\Github course\study"    raw-skill.txt clean-skill.txt 60 "\r"
-python .\tools\render-tui.py  raw-ext.txt   S6b.png "pi 启动画面（Extensions）"
-python .\tools\render-tui.py  raw-skill.txt S8b.png "pi 启动画面（Skills）"
-
-# 6.（可选）抓取 Alt+V 剪贴板粘贴画面，生成 S5b（未发送）/ S5a（含回复）
-python .\tools\tui-paste.py "D:\Github course\pi-test" "D:\Github course\pi-test\seven.png" `
-    "$env:TEMP\s5b" "qwen-token-plan-cn/deepseek-v4.1-flash" attach
-python .\tools\tui-paste.py "D:\Github course\pi-test" "D:\Github course\pi-test\seven.png" `
-    "$env:TEMP\s5a" "qwen-token-plan-cn/deepseek-v4.1-flash" full
-python .\tools\render-tui.py "$env:TEMP\s5b-raw.txt" S5b.png "Alt+V 已附加图片（未发送）"
-python .\tools\render-tui.py "$env:TEMP\s5a-raw.txt" S5a.png "Alt+V 粘贴图片与回复"
 ```
-
-> `"\r"` 是给 `Trust project folder?` 提示按 Enter 用的——不信任项目目录，`.pi/skills` 不会被加载。
-
-> `tui-paste.py` 要求视觉模型。本机可用 `qwen-token-plan-cn/deepseek-v4.1-flash`（`images: yes`）；
-> 若用 DeepSeek provider，须换成 `deepseek/deepseek-flash`。
