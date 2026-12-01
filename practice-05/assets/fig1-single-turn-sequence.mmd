@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor User as 用户
+    participant UI as 交互与会话层<br/>(interactive-mode.ts / agent-session.ts)
+    participant AG as Agent 执行层<br/>(agent.ts / agent-loop.ts)
+    participant AI as 模型请求层<br/>(sdk.ts / packages/ai / 远端模型)
+    participant RT as read 工具<br/>(core/tools/read.ts)
+
+    User->>UI: 1. 输入提问并回车提交
+    Note over UI: interactive-mode.ts:3325 defaultEditor.onSubmit<br/>-> :3517 onInputCallback(text) -> :1294 getUserInput()<br/>-> agent-session.ts:2175 AgentSession.prompt()<br/>-> :2215 _preparePrompt() -> :1956 _startRun()
+
+    UI->>AG: 2. this.agent.prompt(messages) (agent-session.ts:1982)
+    Note over AG: agent.ts:382 Agent.prompt()<br/>-> :441 runPromptMessages() -> :446 runAgentLoop()<br/>-> agent-loop.ts:172 runLoop() -> :391 streamAssistantResponse()
+
+    AG->>AI: 3. await streamFunction(model, llmContext) (agent-loop.ts:414)
+    Note over AI: sdk.ts:412 streamFn -> modelRuntime.streamSimple()<br/>-> models.ts:958 streamSimple()<br/>-> openai-completions.ts:720 -> :385 chat.completions.create()
+    AI-->>AG: 4. 远端模型返回 AssistantMessage<br/>(toolCall: read("handoff.txt"), stopReason: "toolUse")
+
+    AG->>RT: 5. executeToolCalls() -> read.execute() (agent-loop.ts:520)
+    Note over RT: read.ts:245 execute() -> :267 resolveReadPathAsync()<br/>-> :270 ops.access() -> :272 detectImageMimeType()<br/>-> :301 ops.createReadStream && isStreamableRange()<br/>-> 命中流式读取: :81 readLocalFileChunks(fsOpen + createReadStream)<br/>+ :142 selectLinesFromStream()<br/>(图片或非整行区间才回退 :308 ops.readFile + selectLinesFromBuffer)
+    RT-->>AG: 6. 返回文件内容（待办 + npm run demo -- --profile vibe-408）
+
+    Note over AG: agent-loop.ts:284 currentContext.messages.push(result)<br/>进入第 2 轮 streamAssistantResponse()
+    AG->>AI: 7. 携带 toolCall 与 toolResult 再次请求模型
+    AI-->>AG: 8. 远端模型返回最终文本（stopReason: "stop"）
+
+    AG-->>UI: 9. 派发 message_update / message_end 事件<br/>(agent-session.ts:1232 appendMessage 写入 .jsonl)
+    Note over UI: interactive-mode.ts:3526 session.subscribe()<br/>-> :3649 case "message_update": updateContent(msg, true) + requestRender()<br/>-> :3685 case "message_end": updateContent(msg, false) + footer.invalidate() + requestRender()
+    UI-->>User: 10. 终端界面展示完整回复（待办与启动命令）

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 940" width="1440" height="940" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed" />
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ea580c" />
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488" />
+    </marker>
+  </defs>
+
+  <rect width="1440" height="940" fill="#ffffff" />
+
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#0f172a">图 1：单轮工具调用的代码级时序图（读取 handoff.txt）</text>
+  <text x="40" y="62" font-size="13" fill="#475569">5 条职责生命线：用户 ｜ 交互与会话层 ｜ Agent 执行层 ｜ 模型请求层 ｜ read 工具（含源码函数与文件行号）</text>
+
+  <!-- 5 Lifelines Headers -->
+  <rect x="35" y="84" width="160" height="58" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.8" />
+  <text x="115" y="111" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">用户</text>
+  <text x="115" y="130" text-anchor="middle" font-size="11" fill="#475569">Windows Terminal / TUI</text>
+
+  <rect x="235" y="84" width="250" height="58" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" />
+  <text x="360" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">交互与会话层</text>
+  <text x="360" y="129" text-anchor="middle" font-size="11" fill="#6d28d9">interactive-mode.ts / agent-session.ts</text>
+
+  <rect x="525" y="84" width="245" height="58" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" />
+  <text x="647" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#7c2d12">Agent 执行层</text>
+  <text x="647" y="129" text-anchor="middle" font-size="11" fill="#c2410c">agent.ts / agent-loop.ts</text>
+
+  <rect x="810" y="84" width="275" height="58" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+  <text x="947" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#064e3b">模型请求层</text>
+  <text x="947" y="129" text-anchor="middle" font-size="11" fill="#047857">sdk.ts / packages/ai / 远端模型服务</text>
+
+  <rect x="1125" y="84" width="275" height="58" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8" />
+  <text x="1262" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#134e4a">read 工具</text>
+  <text x="1262" y="129" text-anchor="middle" font-size="11" fill="#0f766e">core/tools/read.ts（本地文件系统）</text>
+
+  <!-- Lifelines -->
+  <line x1="115" y1="142" x2="115" y2="905" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4" />
+  <line x1="360" y1="142" x2="360" y2="905" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4" />
+  <line x1="647" y1="142" x2="647" y2="905" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4" />
+  <line x1="947" y1="142" x2="947" y2="905" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4" />
+  <line x1="1262" y1="142" x2="1262" y2="905" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4" />
+
+  <!-- Step 1 -->
+  <line x1="115" y1="178" x2="351" y2="178" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-b)" />
+  <text x="233" y="170" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">1. 输入提问并回车提交</text>
+
+  <rect x="225" y="190" width="270" height="54" rx="6" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.2" />
+  <text x="360" y="207" text-anchor="middle" font-size="11" fill="#4c1d95">defaultEditor.onSubmit (interactive-mode.ts:3325)</text>
+  <text x="360" y="222" text-anchor="middle" font-size="11" fill="#4c1d95">→ onInputCallback(:3517) → getUserInput(:1294)</text>
+  <text x="360" y="237" text-anchor="middle" font-size="11" fill="#4c1d95">→ AgentSession.prompt(agent-session.ts:2175) → _startRun(:1956)</text>
+
+  <!-- Step 2 -->
+  <line x1="360" y1="266" x2="638" y2="266" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-p)" />
+  <text x="503" y="258" text-anchor="middle" font-size="12" font-weight="600" fill="#4c1d95">2. this.agent.prompt(messages) (agent-session.ts:1982)</text>
+
+  <rect x="512" y="278" width="270" height="44" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2" />
+  <text x="647" y="295" text-anchor="middle" font-size="11" fill="#7c2d12">Agent.prompt() (agent.ts:382) → runAgentLoop(:446)</text>
+  <text x="647" y="311" text-anchor="middle" font-size="11" fill="#7c2d12">→ runLoop(:172) → streamAssistantResponse(:391)</text>
+
+  <!-- Step 3 -->
+  <line x1="647" y1="344" x2="938" y2="344" stroke="#ea580c" stroke-width="2" marker-end="url(#arr-o)" />
+  <text x="795" y="336" text-anchor="middle" font-size="12" font-weight="600" fill="#7c2d12">3. await streamFunction(model, llmContext) (agent-loop.ts:414)</text>
+
+  <rect x="802" y="356" width="290" height="54" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+  <text x="947" y="373" text-anchor="middle" font-size="11" fill="#064e3b">sdk.ts:412 streamFn → modelRuntime.streamSimple()</text>
+  <text x="947" y="388" text-anchor="middle" font-size="11" fill="#064e3b">→ models.ts:958 → openai-completions.ts:720 streamSimple</text>
+  <text x="947" y="403" text-anchor="middle" font-size="11" fill="#064e3b">↔ chat.completions.create(:385) 请求远程模型（第 1 轮）</text>
+
+  <!-- Step 4 -->
+  <line x1="947" y1="432" x2="656" y2="432" stroke="#059669" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-g)" />
+  <text x="795" y="424" text-anchor="middle" font-size="12" fill="#064e3b">4. 返回 toolCall: read("handoff.txt")（stopReason: "toolUse"）</text>
+
+  <!-- Step 5 -->
+  <line x1="647" y1="464" x2="1253" y2="464" stroke="#ea580c" stroke-width="2" marker-end="url(#arr-o)" />
+  <text x="950" y="456" text-anchor="middle" font-size="12" font-weight="600" fill="#7c2d12">5. executeToolCalls() (agent-loop.ts:520) → read.execute(:245)</text>
+
+  <rect x="1105" y="476" width="310" height="90" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.3" />
+  <text x="1260" y="494" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">本地文件系统边界（实测走流式读取）</text>
+  <text x="1260" y="510" text-anchor="middle" font-size="11" fill="#115e59">resolveReadPathAsync(:267) → ops.access(:270)</text>
+  <text x="1260" y="525" text-anchor="middle" font-size="11" fill="#115e59">ops.createReadStream &amp;&amp; isStreamableRange(:301)</text>
+  <text x="1260" y="540" text-anchor="middle" font-size="11" fill="#115e59">→ readLocalFileChunks(:81, fsOpen + createReadStream)</text>
+  <text x="1260" y="555" text-anchor="middle" font-size="10.5" fill="#0f766e">（图片或非整行区间才回退 ops.readFile 整文件缓冲）</text>
+
+  <!-- Step 6 -->
+  <line x1="1262" y1="588" x2="656" y2="588" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-t)" />
+  <text x="950" y="580" text-anchor="middle" font-size="12" fill="#134e4a">6. 返回 ToolResult（待办 + 启动命令 npm run demo -- --profile vibe-408）</text>
+
+  <rect x="512" y="600" width="270" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+  <text x="647" y="620" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">currentContext.messages.push(result) (:284)</text>
+
+  <!-- Step 7 -->
+  <line x1="647" y1="654" x2="938" y2="654" stroke="#ea580c" stroke-width="2" marker-end="url(#arr-o)" />
+  <text x="795" y="646" text-anchor="middle" font-size="12" font-weight="600" fill="#7c2d12">7. 第 2 轮 streamFunction()（上下文多带 toolCall + toolResult）</text>
+
+  <rect x="822" y="666" width="250" height="28" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+  <text x="947" y="684" text-anchor="middle" font-size="11" fill="#064e3b">adapters ↔ 远端模型（第 2 轮推理）</text>
+
+  <!-- Step 8 -->
+  <line x1="947" y1="714" x2="656" y2="714" stroke="#059669" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-g)" />
+  <text x="795" y="706" text-anchor="middle" font-size="12" fill="#064e3b">8. 返回最终文本回答（stopReason: "stop"）</text>
+
+  <!-- Step 9 -->
+  <line x1="647" y1="746" x2="369" y2="746" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-p)" />
+  <text x="503" y="738" text-anchor="middle" font-size="12" fill="#4c1d95">9. 推送事件 + appendMessage 持久化到 .jsonl (:1232)</text>
+
+  <rect x="215" y="758" width="290" height="72" rx="6" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.2" />
+  <text x="360" y="776" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">session.subscribe() (interactive-mode.ts:3526)</text>
+  <text x="360" y="793" text-anchor="middle" font-size="11" fill="#4c1d95">case "message_update" (:3649): updateContent(..., true)</text>
+  <text x="360" y="808" text-anchor="middle" font-size="11" fill="#4c1d95">case "message_end" (:3685): updateContent(..., false)</text>
+  <text x="360" y="823" text-anchor="middle" font-size="11" fill="#4c1d95">→ footer.invalidate() + ui.requestRender() (:3722-3724)</text>
+
+  <!-- Step 10 -->
+  <line x1="360" y1="854" x2="124" y2="854" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-b)" />
+  <text x="238" y="846" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">10. 终端界面呈现最终回复</text>
+</svg>

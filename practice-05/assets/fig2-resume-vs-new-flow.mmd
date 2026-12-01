@@ -1,0 +1,27 @@
+flowchart TD
+    START["A 阶段已结束<br/>Pi 已读取 handoff.txt 并回答了启动命令<br/>（会话记录已通过 sessionManager.appendMessage 写入 .jsonl）"]
+
+    %% 左分支：恢复旧会话
+    L1["退出 Pi 后执行<br/>node .\packages\coding-agent\dist\cli.js -c"]
+    L2["打开 A 阶段保存的会话文件<br/>main.ts:479 if (parsed.continue)<br/>-> SessionManager.continueRecent() (session-manager.ts:1811)"]
+    L3["从文件中恢复历史消息<br/>sdk.ts:210 sessionManager.buildSessionContext()<br/>-> sdk.ts:409 new Agent({ initialState: { messages: existingSession.messages } })"]
+    L4["用户输入：<br/>接着上次的待办，给 README 起草一条启动说明...（禁止调用工具）"]
+    L5["发送给模型的消息列表：<br/>[恢复出的 A 阶段历史消息（含启动命令） + 本次提问]<br/>-> agentLoop 请求模型"]
+    L6["结果：未调用工具，<br/>直接利用恢复的历史上下文写出完整命令<br/>npm run demo -- --profile vibe-408"]
+
+    %% 右分支：新建会话
+    R1["在会话中输入 /new<br/>interactive-mode.ts:3429 handleClearCommand() (:7117)"]
+    R2["创建聊天历史为空的新会话<br/>agent-session-runtime.ts:226 newSession()<br/>-> SessionManager.create() (:239) -> initialState.messages = []"]
+    R3["用户输入完全相同的提问：<br/>接着上次的待办，给 README 起草一条启动说明...（禁止调用工具）"]
+    R4["发送给模型的消息列表：<br/>[仅本次提问（历史消息为空，不含 A 阶段启动命令）]<br/>-> agentLoop 请求模型"]
+    R5["结果：未调用工具，<br/>因上下文缺少 A 阶段读到的命令，模型直接说明缺少启动命令"]
+
+    START --> L1 --> L2 --> L3 --> L4 --> L5 --> L6
+    START --> R1 --> R2 --> R3 --> R4 --> R5
+
+    classDef root fill:#f8fafc,stroke:#334155,stroke-width:2px,color:#0f172a
+    classDef left fill:#ecfdf5,stroke:#059669,stroke-width:1.6px,color:#064e3b
+    classDef right fill:#fff7ed,stroke:#ea580c,stroke-width:1.6px,color:#7c2d12
+    class START root
+    class L1,L2,L3,L4,L5,L6 left
+    class R1,R2,R3,R4,R5 right

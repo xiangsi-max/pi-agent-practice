@@ -1,0 +1,73 @@
+%%{init: {'theme': 'base', 'flowchart': {'curve': 'basis', 'nodeSpacing': 36, 'rankSpacing': 68}}}%%
+flowchart TB
+    %% 箭头方向：使用方 --> 被依赖方（实线：package.json dependencies；虚线：devDependencies）
+
+    subgraph L_EVAL["非根 build 评测层（仅 devDependencies，不参与根 npm run build）"]
+        evals["evals<br/>@earendil-works/pi-evals"]
+    end
+
+    subgraph L3["Layer 3 · 应用与远程执行环境层（DAG 深度 3）"]
+        coding_agent["coding-agent (#11)<br/>@earendil-works/pi-coding-agent"]
+        env["env (#9)<br/>@earendil-works/pi-env"]
+    end
+
+    subgraph L2["Layer 2 · Agent 核心循环与持久化运行时层（DAG 深度 2）"]
+        agent["agent (#10)<br/>@earendil-works/pi-agent-core"]
+        durable["durable (#8)<br/>@earendil-works/pi-durable"]
+    end
+
+    subgraph L1["Layer 1 · 模型协议与跨进程对象运行时层（DAG 深度 1）"]
+        ai["ai (#7)<br/>@earendil-works/pi-ai"]
+        chord["chord (#3)<br/>@earendil-works/chord"]
+    end
+
+    subgraph L0["Layer 0 · 零内部依赖基础与独立能力层（DAG 深度 0）"]
+        telemetry["telemetry (#1)<br/>@earendil-works/pi-telemetry"]
+        schema["schema (#2)<br/>@earendil-works/pi-schema"]
+        tui["tui (#4)<br/>@earendil-works/pi-tui"]
+        codemode["codemode (#5)<br/>@earendil-works/pi-codemode"]
+        mcp["mcp (#6)<br/>@earendil-works/pi-mcp"]
+    end
+
+    %% devDependencies（虚线）
+    evals -. "devDependencies" .-> coding_agent
+    evals -. "devDependencies" .-> ai
+
+    %% Layer 3 -> 下层直接依赖（实线）
+    coding_agent --> agent
+    coding_agent --> ai
+    coding_agent --> tui
+    coding_agent --> codemode
+    coding_agent --> mcp
+
+    env --> durable
+    env --> chord
+
+    %% Layer 2 -> 下层直接依赖（实线）
+    agent --> ai
+    agent --> schema
+
+    durable --> chord
+    durable --> ai
+    durable --> codemode
+    durable --> schema
+    durable --> telemetry
+
+    %% Layer 1 -> Layer 0 直接依赖（实线）
+    ai --> schema
+    ai --> telemetry
+
+    chord --> schema
+    chord --> telemetry
+
+    classDef layer0 fill:#eef6ff,stroke:#3b82f6,stroke-width:1.5px,color:#0f172a
+    classDef layer1 fill:#ecfdf5,stroke:#10b981,stroke-width:1.5px,color:#0f172a
+    classDef layer2 fill:#fff7ed,stroke:#f97316,stroke-width:1.5px,color:#0f172a
+    classDef layer3 fill:#f5f3ff,stroke:#8b5cf6,stroke-width:1.5px,color:#0f172a
+    classDef layerEval fill:#f8fafc,stroke:#64748b,stroke-width:1.5px,stroke-dasharray:5 5,color:#334155
+
+    class telemetry,schema,tui,codemode,mcp layer0
+    class ai,chord layer1
+    class agent,durable layer2
+    class coding_agent,env layer3
+    class evals layerEval

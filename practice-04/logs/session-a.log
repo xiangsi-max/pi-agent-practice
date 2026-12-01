@@ -1,0 +1,11 @@
+=== COMMAND ===
+node .\packages\coding-agent\dist\cli.js -p --no-session "请直接用一句话解释什么是 Git 分支。"
+
+=== EXIT CODE ===
+0
+
+=== STDERR ([P4] Logs) ===
+[P4] Agent 即将请求模型
+
+=== STDOUT (Model Response) ===
+Git 分支是指向某个提交的可移动指针,它让你在不影响主线(如 `main`)的情况下独立开发一条平行的提交历史线。

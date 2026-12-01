@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 860" width="1280" height="860" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ea580c" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <rect width="1280" height="860" fill="#ffffff" />
+
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#0f172a">图 2：恢复旧会话（-c）与新建会话（/new）的对照流程图</text>
+  <text x="40" y="62" font-size="13" fill="#475569">说明两种分支下发给模型的消息列表差异，以及对应源码中的会话上下文构建路径</text>
+
+  <!-- Shared Start Node -->
+  <rect x="260" y="86" width="760" height="72" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+  <text x="640" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">共同起点：A 阶段已结束（Pi 已读取 handoff.txt 并回答了启动命令）</text>
+  <text x="640" y="138" text-anchor="middle" font-size="12" fill="#475569">A 阶段交互记录已通过 agent-session.ts:1232 sessionManager.appendMessage() 持久化到 .jsonl 会话文件</text>
+
+  <!-- Split arrows -->
+  <path d="M 460 158 L 460 190 L 320 190 L 320 218" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)" />
+  <path d="M 820 158 L 820 190 L 960 190 L 960 218" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)" />
+
+  <!-- Branch Headers -->
+  <rect x="60" y="220" width="520" height="610" rx="12" fill="#f0fdf4" stroke="#6ee7b7" stroke-width="1.5" />
+  <text x="320" y="248" text-anchor="middle" font-size="15" font-weight="700" fill="#065f46">左分支：恢复旧会话（-c / --continue）</text>
+
+  <rect x="700" y="220" width="520" height="610" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" />
+  <text x="960" y="248" text-anchor="middle" font-size="15" font-weight="700" fill="#9a3412">右分支：新建会话（/new）</text>
+
+  <!-- Left Steps -->
+  <rect x="95" y="268" width="450" height="58" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6" />
+  <text x="320" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">1. 退出 Pi 后加 -c 重新启动</text>
+  <text x="320" y="312" text-anchor="middle" font-size="11.5" fill="#047857">node .\packages\coding-agent\dist\cli.js -c</text>
+
+  <line x1="320" y1="326" x2="320" y2="352" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" />
+
+  <rect x="95" y="354" width="450" height="68" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6" />
+  <text x="320" y="378" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">2. Pi 打开 A 阶段保存的最新会话文件</text>
+  <text x="320" y="397" text-anchor="middle" font-size="11.5" fill="#047857">main.ts:479 if (parsed.continue)</text>
+  <text x="320" y="413" text-anchor="middle" font-size="11.5" fill="#047857">→ SessionManager.continueRecent() (session-manager.ts:1811)</text>
+
+  <line x1="320" y1="422" x2="320" y2="448" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" />
+
+  <rect x="95" y="450" width="450" height="68" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6" />
+  <text x="320" y="474" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">3. 从文件中恢复历史消息写入 Agent</text>
+  <text x="320" y="493" text-anchor="middle" font-size="11.5" fill="#047857">sdk.ts:210 sessionManager.buildSessionContext()</text>
+  <text x="320" y="509" text-anchor="middle" font-size="11.5" fill="#047857">→ sdk.ts:409 initialState: { messages: existingSession.messages }</text>
+
+  <line x1="320" y1="518" x2="320" y2="544" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" />
+
+  <rect x="95" y="546" width="450" height="58" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6" />
+  <text x="320" y="570" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">4. 用户输入提问（禁止调用工具）</text>
+  <text x="320" y="590" text-anchor="middle" font-size="11.5" fill="#047857">“接着上次的待办，给 README 起草一条启动说明……不要调用工具。”</text>
+
+  <line x1="320" y1="604" x2="320" y2="630" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" />
+
+  <rect x="95" y="632" width="450" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="320" y="656" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">5. 发给模型的消息 = 恢复的历史消息 + 本次提问</text>
+  <text x="320" y="676" text-anchor="middle" font-size="11.5" fill="#166534">历史消息中已包含 A 阶段 read 工具结果与启动命令</text>
+  <text x="320" y="693" text-anchor="middle" font-size="11.5" fill="#166534">（npm run demo -- --profile vibe-408）</text>
+
+  <line x1="320" y1="704" x2="320" y2="730" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" />
+
+  <rect x="95" y="732" width="450" height="72" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8" />
+  <text x="320" y="758" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">6. 结果：未调用工具，写出完整启动命令</text>
+  <text x="320" y="778" text-anchor="middle" font-size="11.5" fill="#047857">直接基于恢复的会话历史起草 README 启动说明，</text>
+  <text x="320" y="794" text-anchor="middle" font-size="11.5" fill="#047857">证实会话历史已成功恢复并随请求一并发送给模型</text>
+
+  <!-- Right Steps -->
+  <rect x="735" y="268" width="450" height="62" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.6" />
+  <text x="960" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">1. 在 Pi 中输入 /new</text>
+  <text x="960" y="313" text-anchor="middle" font-size="11.5" fill="#c2410c">interactive-mode.ts:3429 → handleClearCommand() (:7117)</text>
+
+  <line x1="960" y1="330" x2="960" y2="366" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)" />
+
+  <rect x="735" y="368" width="450" height="84" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.6" />
+  <text x="960" y="392" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">2. 创建一个聊天历史为空的新会话</text>
+  <text x="960" y="412" text-anchor="middle" font-size="11.5" fill="#c2410c">runtimeHost.newSession() (agent-session-runtime.ts:226)</text>
+  <text x="960" y="428" text-anchor="middle" font-size="11.5" fill="#c2410c">→ SessionManager.create() (:239) 新建空文件</text>
+  <text x="960" y="444" text-anchor="middle" font-size="11.5" fill="#c2410c">→ 重建 Agent 时 existingSession.messages 为 []</text>
+
+  <line x1="960" y1="452" x2="960" y2="544" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)" />
+
+  <rect x="735" y="546" width="450" height="58" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.6" />
+  <text x="960" y="570" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">3. 用户输入完全相同的提问（禁止调用工具）</text>
+  <text x="960" y="590" text-anchor="middle" font-size="11.5" fill="#c2410c">“接着上次的待办，给 README 起草一条启动说明……不要调用工具。”</text>
+
+  <line x1="960" y1="604" x2="960" y2="630" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)" />
+
+  <rect x="735" y="632" width="450" height="72" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8" />
+  <text x="960" y="656" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">4. 发给模型的消息 = 仅本次提问</text>
+  <text x="960" y="676" text-anchor="middle" font-size="11.5" fill="#9a3412">新会话的聊天历史为空，不包含 A 阶段</text>
+  <text x="960" y="693" text-anchor="middle" font-size="11.5" fill="#9a3412">读取过的 handoff.txt 内容与启动命令</text>
+
+  <line x1="960" y1="704" x2="960" y2="730" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)" />
+
+  <rect x="735" y="732" width="450" height="72" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.8" />
+  <text x="960" y="758" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">5. 结果：未调用工具，模型直接说明缺少命令</text>
+  <text x="960" y="778" text-anchor="middle" font-size="11.5" fill="#c2410c">遵循“不要调用工具”约束后，模型明确回复</text>
+  <text x="960" y="794" text-anchor="middle" font-size="11.5" fill="#c2410c">当前新会话中没有交接单与启动命令信息</text>
+</svg>

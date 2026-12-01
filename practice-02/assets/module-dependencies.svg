@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 870" width="1360" height="870" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ea580c" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <rect width="1360" height="870" fill="#ffffff" />
+
+  <!-- Header -->
+  <text x="40" y="42" font-size="20" font-weight="700" fill="#0f172a">pi-hunnu-2026 模块层级与内部直接依赖关系图</text>
+  <text x="40" y="68" font-size="13" fill="#475569">箭头方向统一为：使用方 → 被依赖方 ｜ 仅标注 package.json 声明的直接内部依赖（commit c3cc9163）</text>
+
+  <!-- Legend box -->
+  <rect x="40" y="84" width="1280" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <line x1="64" y1="103" x2="104" y2="103" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" />
+  <text x="114" y="107" font-size="12" fill="#1e293b">dependencies（运行时直接依赖）</text>
+  <line x1="340" y1="103" x2="380" y2="103" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-gray)" />
+  <text x="390" y="107" font-size="12" fill="#1e293b">devDependencies（仅开发/评测依赖）</text>
+  <text x="670" y="107" font-size="12" fill="#334155">#1–#11 表示根目录 npm run build 的串联构建顺序；evals 不参与根 build</text>
+
+  <!-- Layer bands -->
+  <rect x="40" y="138" width="1280" height="106" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6 4" />
+  <text x="58" y="160" font-size="12" font-weight="700" fill="#475569">非根 build 评测层（不参与根 npm run build）</text>
+
+  <rect x="40" y="260" width="1280" height="122" rx="10" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.4" />
+  <text x="58" y="282" font-size="12" font-weight="700" fill="#5b21b6">Layer 3 · 应用与远程执行环境层（DAG 深度 3）</text>
+
+  <rect x="40" y="400" width="1280" height="122" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4" />
+  <text x="58" y="422" font-size="12" font-weight="700" fill="#9a3412">Layer 2 · Agent 核心循环与持久化运行时层（DAG 深度 2）</text>
+
+  <rect x="40" y="540" width="1280" height="122" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4" />
+  <text x="58" y="562" font-size="12" font-weight="700" fill="#065f46">Layer 1 · 模型协议与跨进程对象运行时层（DAG 深度 1）</text>
+
+  <rect x="40" y="680" width="1280" height="148" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="58" y="702" font-size="12" font-weight="700" fill="#1e40af">Layer 0 · 零内部依赖基础与独立能力层（DAG 深度 0）</text>
+
+  <!-- Connectors (drawn before nodes or routed cleanly along dedicated channels) -->
+  <!-- evals -> coding-agent, ai (dashed) -->
+  <path d="M 270 228 L 270 296" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-gray)" />
+  <path d="M 390 201 L 515 201 L 515 578" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-gray)" />
+  <text x="523" y="340" font-size="11" fill="#64748b">devDependencies</text>
+
+  <!-- coding-agent -> agent, ai, tui, mcp, codemode -->
+  <path d="M 270 356 L 270 436" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" />
+  <path d="M 380 356 L 380 390 L 470 390 L 470 578" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" />
+  <path d="M 160 327 L 95 327 L 95 728" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" />
+  <path d="M 160 342 L 125 342 L 125 694 L 380 694 L 380 728" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" />
+  <path d="M 410 327 L 645 327 L 645 728" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" />
+
+  <!-- env -> durable, chord -->
+  <path d="M 960 356 L 960 436" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" />
+  <path d="M 1110 356 L 1110 578" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" />
+
+  <!-- agent -> ai, schema -->
+  <path d="M 365 496 L 365 530 L 420 530 L 420 578" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)" />
+  <path d="M 270 496 L 270 668 L 870 668 L 870 728" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)" />
+
+  <!-- durable -> chord, ai, codemode, schema, telemetry -->
+  <path d="M 980 496 L 980 578" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)" />
+  <path d="M 850 496 L 850 530 L 545 530 L 545 578" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)" />
+  <path d="M 815 470 L 705 470 L 705 728" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)" />
+  <path d="M 900 496 L 900 728" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)" />
+  <path d="M 1030 468 L 1245 468 L 1245 728" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)" />
+
+  <!-- ai -> schema, telemetry -->
+  <path d="M 520 638 L 520 688 L 930 688 L 930 728" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" />
+  <path d="M 485 638 L 485 704 L 1140 704 L 1140 728" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" />
+
+  <!-- chord -> schema, telemetry -->
+  <path d="M 995 638 L 995 676 L 955 676 L 955 728" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" />
+  <path d="M 1075 638 L 1075 676 L 1190 676 L 1190 728" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" />
+
+  <!-- Nodes -->
+  <!-- evals -->
+  <rect x="160" y="174" width="230" height="54" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5 3" />
+  <text x="275" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">evals（不参与根 build）</text>
+  <text x="275" y="216" text-anchor="middle" font-size="11.5" fill="#64748b">@earendil-works/pi-evals</text>
+
+  <!-- Layer 3 -->
+  <rect x="160" y="298" width="250" height="58" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2" />
+  <text x="285" y="323" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b4b">coding-agent (#11)</text>
+  <text x="285" y="342" text-anchor="middle" font-size="11.5" fill="#5b21b6">@earendil-works/pi-coding-agent</text>
+
+  <rect x="920" y="298" width="240" height="58" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2" />
+  <text x="1040" y="323" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b4b">env (#9)</text>
+  <text x="1040" y="342" text-anchor="middle" font-size="11.5" fill="#5b21b6">@earendil-works/pi-env</text>
+
+  <!-- Layer 2 -->
+  <rect x="160" y="438" width="245" height="58" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="2" />
+  <text x="282" y="463" text-anchor="middle" font-size="14" font-weight="700" fill="#431407">agent (#10)</text>
+  <text x="282" y="482" text-anchor="middle" font-size="11.5" fill="#9a3412">@earendil-works/pi-agent-core</text>
+
+  <rect x="815" y="438" width="235" height="58" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="2" />
+  <text x="932" y="463" text-anchor="middle" font-size="14" font-weight="700" fill="#431407">durable (#8)</text>
+  <text x="932" y="482" text-anchor="middle" font-size="11.5" fill="#9a3412">@earendil-works/pi-durable</text>
+
+  <!-- Layer 1 -->
+  <rect x="360" y="580" width="220" height="58" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2" />
+  <text x="470" y="605" text-anchor="middle" font-size="14" font-weight="700" fill="#064e3b">ai (#7)</text>
+  <text x="470" y="624" text-anchor="middle" font-size="11.5" fill="#047857">@earendil-works/pi-ai</text>
+
+  <rect x="940" y="580" width="220" height="58" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2" />
+  <text x="1050" y="605" text-anchor="middle" font-size="14" font-weight="700" fill="#064e3b">chord (#3)</text>
+  <text x="1050" y="624" text-anchor="middle" font-size="11.5" fill="#047857">@earendil-works/chord</text>
+
+  <!-- Layer 0 -->
+  <rect x="65" y="730" width="205" height="62" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="167" y="756" text-anchor="middle" font-size="14" font-weight="700" fill="#172554">tui (#4)</text>
+  <text x="167" y="775" text-anchor="middle" font-size="11.5" fill="#1d4ed8">@earendil-works/pi-tui</text>
+
+  <rect x="295" y="730" width="210" height="62" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="400" y="756" text-anchor="middle" font-size="14" font-weight="700" fill="#172554">mcp (#6)</text>
+  <text x="400" y="775" text-anchor="middle" font-size="11.5" fill="#1d4ed8">@earendil-works/pi-mcp</text>
+
+  <rect x="530" y="730" width="230" height="62" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="645" y="756" text-anchor="middle" font-size="14" font-weight="700" fill="#172554">codemode (#5)</text>
+  <text x="645" y="775" text-anchor="middle" font-size="11.5" fill="#1d4ed8">@earendil-works/pi-codemode</text>
+
+  <rect x="785" y="730" width="225" height="62" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="897" y="756" text-anchor="middle" font-size="14" font-weight="700" fill="#172554">schema (#2)</text>
+  <text x="897" y="775" text-anchor="middle" font-size="11.5" fill="#1d4ed8">@earendil-works/pi-schema</text>
+
+  <rect x="1035" y="730" width="250" height="62" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="1160" y="756" text-anchor="middle" font-size="14" font-weight="700" fill="#172554">telemetry (#1)</text>
+  <text x="1160" y="775" text-anchor="middle" font-size="11.5" fill="#1d4ed8">@earendil-works/pi-telemetry</text>
+</svg>

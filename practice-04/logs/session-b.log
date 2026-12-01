@@ -1,0 +1,15 @@
+=== COMMAND ===
+node .\packages\coding-agent\dist\cli.js -p --no-session "请用 read 工具读取当前目录的 practice4.txt，并告诉我文件中的实验代号。"
+
+=== EXIT CODE ===
+0
+
+=== STDERR ([P4] Logs) ===
+[P4] Agent 即将请求模型
+[P4] 工具结果已加入上下文
+[P4] Agent 即将请求模型
+
+=== STDOUT (Model Response) ===
+文件 `D:/pi-hunnu-2026/practice4.txt` 中的实验代号是：
+
+**EXP-LUOWEICHENG-P4-20261201**

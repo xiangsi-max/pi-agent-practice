@@ -1,0 +1,40 @@
+sequenceDiagram
+    autonumber
+    actor User as 用户
+    participant CA as coding-agent<br/>(CLI / Session / 内置 read 工具)
+    participant AG as agent<br/>(packages/agent/src/agent-loop.ts)
+    participant AI as ai<br/>(packages/ai · streamFunction)
+    participant LLM as 远程模型服务<br/>(qwen3.8-max)
+
+    rect rgb(239, 246, 255)
+        Note over User,LLM: 会话 A：直接问答（0 次工具调用，1 轮模型请求）
+        User->>CA: 输入“请直接用一句话解释什么是 Git 分支。”
+        CA->>AG: 启动 agentLoop，传入上下文与模型配置
+        Note over AG: console.error("[P4] Agent 即将请求模型") [第 1 次]
+        AG->>AI: streamFunction(model, llmContext)
+        AI->>LLM: 发送第 1 轮请求
+        LLM-->>AI: 流式返回文本回答（stopReason: stop）
+        AI-->>AG: AssistantMessage
+        AG-->>CA: 结束循环并输出最终回复
+    end
+
+    rect rgb(245, 243, 255)
+        Note over User,LLM: 会话 B：读取文件（1 次 read 工具调用，2 轮模型请求）
+        User->>CA: 输入“请用 read 工具读取 practice4.txt，并告诉我实验代号。”
+        CA->>AG: 启动 agentLoop
+        Note over AG: console.error("[P4] Agent 即将请求模型") [第 1 次]
+        AG->>AI: streamFunction(model, llmContext)
+        AI->>LLM: 发送第 1 轮请求（仅含系统/用户提示与工具声明）
+        LLM-->>AI: 返回 toolCall: read("practice4.txt")（stopReason: toolUse）
+        AI-->>AG: AssistantMessage（含 toolCall）
+        AG->>CA: 调度执行本地内置 read 工具
+        CA-->>AG: 读取 D:\pi-hunnu-2026\practice4.txt 返回 EXP-LUOWEICHENG-P4-20261201
+        AG->>AG: currentContext.messages.push(result)
+        Note over AG: console.error("[P4] 工具结果已加入上下文")
+        Note over AG: console.error("[P4] Agent 即将请求模型") [第 2 次]
+        AG->>AI: streamFunction(model, llmContext')（多带 toolCall 与 ToolResultMessage）
+        AI->>LLM: 发送第 2 轮请求
+        LLM-->>AI: 流式返回包含实验代号的最终答案（stopReason: stop）
+        AI-->>AG: AssistantMessage
+        AG-->>CA: 结束循环并在终端展示最终回复
+    end
